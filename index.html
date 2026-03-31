@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Crypto Wallet Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .neon-text-cyan {
+            color: #00E5FF;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+        }
+
+        .neon-text-pink {
+            color: #FF4081;
+            text-shadow: 0 0 10px rgba(255, 64, 129, 0.4);
+        }
+
+        .neon-border {
+            border: 1px solid #7C3AED;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
+        }
+
+        .card-bg {
+            background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+                max-height: 500px;
+            }
+        }
+
+        .custom-table th,
+        .custom-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        .custom-table th {
+            background-color: #1E293B;
+            color: #00E5FF;
+            font-weight: 600;
+        }
+
+        .custom-table tr:hover {
+            background-color: #1e293b80;
+        }
+    </style>
+</head>
+
+<body class="antialiased pb-20">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                2026 <span class="neon-text-cyan">Crypto Wallet</span> Ecosystem
+            </h1>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+                Comprehensive analysis of the self-custody landscape: Volume, active users, and historical evolution of
+                the top 10 Web3 giants.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="card-bg neon-border rounded-xl p-6 text-center">
+                <div class="text-4xl mb-2">🌐</div>
+                <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider">Active Users (MAU)</h3>
+                <p class="text-3xl font-bold neon-text-cyan mt-2">190+ Million</p>
+            </div>
+            <div class="card-bg neon-border rounded-xl p-6 text-center">
+                <div class="text-4xl mb-2">💸</div>
+                <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider">Daily Tx Volume</h3>
+                <p class="text-3xl font-bold neon-text-pink">~$45 Billion</p>
+            </div>
+            <div class="card-bg neon-border rounded-xl p-6 text-center">
+                <div class="text-4xl mb-2">⛓️</div>
+                <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider">Avg. Supported Networks</h3>
+                <p class="text-3xl font-bold text-yellow-400 mt-2">65+ Networks</p>
+            </div>
+            <div class="card-bg neon-border rounded-xl p-6 text-center">
+                <div class="text-4xl mb-2">🛡️</div>
+                <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider">Self-Custody Rate</h3>
+                <p class="text-3xl font-bold text-purple-400 mt-2">68% of Total</p>
+            </div>
+        </div>
+
+        <section class="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#00E5FF] pl-4">Market Dominance (Top 10)</h2>
+                <p class="text-slate-300 mb-6 text-lg leading-relaxed">
+                    The market is heavily concentrated. <strong>Trust Wallet</strong> and <strong>MetaMask</strong> lead
+                    in raw user numbers thanks to their early integration with Binance and Ethereum, respectively.
+                    However, next-gen wallets like <strong>Phantom</strong> (powered by Solana) and <strong>OKX
+                        Wallet</strong> have captured massive market share over the last 24 months.
+                </p>
+                <ul class="space-y-3 text-slate-400">
+                    <li>🦊 <strong class="text-white">MetaMask:</strong> The historical EVM standard.</li>
+                    <li>🛡️ <strong class="text-white">Trust Wallet:</strong> Mobile and multi-chain dominance.</li>
+                    <li>👻 <strong class="text-white">Phantom:</strong> Undisputed king of the Solana ecosystem.</li>
+                    <li>🏦 <strong class="text-white">Coinbase Wallet:</strong> The bridge between CeFi and DeFi.</li>
+                </ul>
+            </div>
+            <div class="card-bg neon-border rounded-xl p-6">
+                <div class="chart-container">
+                    <canvas id="marketShareChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#FF4081] pl-4 text-center mx-auto max-w-fit">
+                Historical Evolution (2021 - 2026)</h2>
+            <p class="text-slate-300 mb-10 text-center max-w-4xl mx-auto text-lg">
+                Wallet adoption is not linear. Following the 2021 peak, the 2022 crypto winter saw a purge of inactive
+                users. Since 2023, the explosion of Layer 2s (L2) and the resurgence of Solana catalyzed parabolic
+                growth, solidifying wallets as universal Web3 portals.
+            </p>
+            <div class="card-bg neon-border rounded-xl p-6 w-full">
+                <div class="chart-container" style="max-width: 1000px;">
+                    <canvas id="evolutionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="card-bg neon-border rounded-xl p-6 order-2 lg:order-1">
+                <div class="chart-container">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <h2 class="text-3xl font-bold mb-4 border-l-4 border-[#7C3AED] pl-4">Users vs. Value Volume</h2>
+                <p class="text-slate-300 mb-6 text-lg leading-relaxed">
+                    Analyzing only user count is misleading. This scatter plot reveals the true nature of the market:
+                </p>
+                <ul class="space-y-4 text-slate-400">
+                    <li class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                        <strong class="text-[#00E5FF] block mb-1">The Retail Sector (High base, medium volume):</strong>
+                        Trust Wallet and MetaMask handle millions of daily transactions, but of lower average value
+                        (retail, NFTs, airdrops).
+                    </li>
+                    <li class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                        <strong class="text-[#FFEA00] block mb-1">Institutional Vaults (Low base, massive
+                            volume):</strong> <strong>Safe</strong> (Multisig) and <strong>Ledger Live</strong> dominate
+                        the total value transferred. They are the top choices for DAOs, treasuries, and "whales".
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-10 border-l-4 border-[#FFEA00] pl-4 text-center mx-auto max-w-fit">
+                Multidimensional Top 5 Analysis</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div
+                    class="lg:col-span-1 bg-slate-800 rounded-xl p-6 border border-slate-700 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-white mb-4">Evaluated Metrics:</h3>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li><strong class="text-[#00E5FF]">Security:</strong> Audits, hack history, hardware support.
+                        </li>
+                        <li><strong class="text-[#FF4081]">Experience (UX):</strong> Ease of use, fiat on-ramps,
+                            intuitive interface.</li>
+                        <li><strong class="text-[#7C3AED]">Multi-chain:</strong> Native ability to interact with EVM,
+                            SVM, Cosmos, etc.</li>
+                        <li><strong class="text-[#FFEA00]">DeFi Ecosystem:</strong> Integrated swaps, native staking,
+                            dApp browser.</li>
+                        <li><strong class="text-white">Privacy:</strong> RPC management, IP obfuscation, data
+                            collection.</li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-2 card-bg neon-border rounded-xl p-6">
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-[#00E5FF] pl-4">The Ultimate Comparative Matrix: Top 5
+            </h2>
+            <div class="overflow-x-auto rounded-xl neon-border shadow-2xl">
+                <table class="w-full custom-table text-sm md:text-base">
+                    <thead>
+                        <tr>
+                            <th>Wallet</th>
+                            <th>Users (MAU)</th>
+                            <th>Est. Monthly Vol.</th>
+                            <th>Primary Networks</th>
+                            <th>In-App Swap Fee</th>
+                            <th>Key Features</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-slate-900 text-slate-300">
+                        <tr>
+                            <td class="font-bold text-white flex items-center gap-2">🛡️ Trust Wallet</td>
+                            <td class="text-[#00E5FF] font-semibold">~82 Million</td>
+                            <td>$95 Billion</td>
+                            <td>EVM, Solana, BTC, Cosmos (100+)</td>
+                            <td>0.5% - 1%</td>
+                            <td>Native Staking, Robust Fiat On-ramp</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-white flex items-center gap-2">🦊 MetaMask</td>
+                            <td class="text-[#00E5FF] font-semibold">~38 Million</td>
+                            <td>$140 Billion</td>
+                            <td>EVM Exclusive (Snaps add others)</td>
+                            <td>0.875%</td>
+                            <td>MetaMask Portfolio, Snaps (Plugins)</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-white flex items-center gap-2">🏦 Coinbase W.</td>
+                            <td class="text-[#00E5FF] font-semibold">~22 Million</td>
+                            <td>$65 Billion</td>
+                            <td>EVM, Solana, BTC</td>
+                            <td>1%</td>
+                            <td>Direct CeFi Integration, Quests</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-white flex items-center gap-2">👻 Phantom</td>
+                            <td class="text-[#00E5FF] font-semibold">~14 Million</td>
+                            <td>$110 Billion</td>
+                            <td>Solana, Ethereum, Polygon, BTC</td>
+                            <td>0.85%</td>
+                            <td>Integrated Quests, Anti-Scam Defense</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-white flex items-center gap-2">🧊 Ledger Live</td>
+                            <td class="text-[#00E5FF] font-semibold">~7 Million</td>
+                            <td class="text-[#FF4081] font-bold">$250 Billion</td>
+                            <td>5000+ Coins/Tokens</td>
+                            <td>Varies by provider</td>
+                            <td>Cold Storage (Hardware), Clear Signing</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            Chart.defaults.color = '#94A3B8';
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            const colors = {
+                cyan: '#00E5FF',
+                pink: '#FF4081',
+                purple: '#7C3AED',
+                yellow: '#FFEA00',
+                green: '#B2FF59',
+                dark: '#1E293B',
+                white: '#FFFFFF'
+            };
+
+            const wrapLabel = (label) => {
+                if (label.length <= 16) return label;
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        if (currentLine) lines.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine += word + ' ';
+                    }
+                });
+                if (currentLine) lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const commonTooltip = {
+                callbacks: {
+                    title: function (tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                },
+                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                titleColor: colors.cyan,
+                bodyColor: '#fff',
+                borderColor: colors.purple,
+                borderWidth: 1,
+                padding: 12,
+                displayColors: true
+            };
+
+            const top10Labels = ["Trust Wallet", "MetaMask", "Coinbase Wallet", "Phantom", "OKX Wallet", "Bitget Wallet", "Ledger Live", "Exodus", "Safe", "Rabby Wallet"];
+            const wrappedTop10Labels = top10Labels.map(wrapLabel);
+
+            const ctxMarket = document.getElementById('marketShareChart').getContext('2d');
+            new Chart(ctxMarket, {
+                type: 'doughnut',
+                data: {
+                    labels: wrappedTop10Labels,
+                    datasets: [{
+                        data: [82, 38, 22, 14, 11, 8, 7, 4, 3, 2],
+                        backgroundColor: [
+                            colors.cyan, colors.pink, colors.purple, colors.yellow, colors.green,
+                            '#38BDF8', '#F472B6', '#A78BFA', '#FBBF24', '#34D399'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#0F172A'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { color: '#E2E8F0', font: { size: 11 } } },
+                        tooltip: commonTooltip
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            const ctxEvol = document.getElementById('evolutionChart').getContext('2d');
+            new Chart(ctxEvol, {
+                type: 'line',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [
+                        {
+                            label: 'Trust Wallet (Millions)',
+                            data: [25, 30, 50, 65, 75, 82],
+                            borderColor: colors.cyan,
+                            backgroundColor: 'rgba(0, 229, 255, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'MetaMask (Millions)',
+                            data: [21, 15, 25, 32, 35, 38],
+                            borderColor: colors.pink,
+                            backgroundColor: 'rgba(255, 64, 129, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'Phantom (Millions)',
+                            data: [2, 1.5, 3, 8, 12, 14],
+                            borderColor: colors.yellow,
+                            backgroundColor: 'rgba(255, 234, 0, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { grid: { color: '#334155' }, title: { display: true, text: 'Active Users (MAU)', color: '#94A3B8' } },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: colors.cyan,
+                            borderColor: colors.purple,
+                            borderWidth: 1,
+                            mode: 'index',
+                            intersect: false
+                        }
+                    }
+                }
+            });
+
+            const scatterLabels = top10Labels;
+            const ctxScatter = document.getElementById('scatterChart').getContext('2d');
+            new Chart(ctxScatter, {
+                type: 'bubble',
+                data: {
+                    labels: scatterLabels,
+                    datasets: [
+                        { label: 'Trust Wallet', data: [{ x: 82, y: 95, r: 15 }], backgroundColor: colors.cyan },
+                        { label: 'MetaMask', data: [{ x: 38, y: 140, r: 12 }], backgroundColor: colors.pink },
+                        { label: 'Coinbase', data: [{ x: 22, y: 65, r: 10 }], backgroundColor: colors.purple },
+                        { label: 'Phantom', data: [{ x: 14, y: 110, r: 10 }], backgroundColor: colors.yellow },
+                        { label: 'Safe (Institutional)', data: [{ x: 3, y: 320, r: 25 }], backgroundColor: colors.green },
+                        { label: 'Ledger Live', data: [{ x: 7, y: 250, r: 20 }], backgroundColor: '#F8FAFC' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Active Users (Millions)', color: colors.cyan, font: { weight: 'bold' } },
+                            grid: { color: '#1E293B' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Monthly Volume ($ Billions)', color: colors.pink, font: { weight: 'bold' } },
+                            grid: { color: '#1E293B' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return context.dataset.label + ': ' + context.raw.x + 'M Usrs, $' + context.raw.y + 'B Vol';
+                                }
+                            },
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            borderColor: colors.purple,
+                            borderWidth: 1
+                        }
+                    }
+                }
+            });
+
+            const radarCategories = ["Security", "UX Experience", "Multi-chain Integration", "DeFi Ecosystem", "Privacy"];
+            const wrappedRadarCategories = radarCategories.map(wrapLabel);
+
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: wrappedRadarCategories,
+                    datasets: [
+                        {
+                            label: 'Trust Wallet',
+                            data: [8, 9, 10, 8, 7],
+                            borderColor: colors.cyan,
+                            backgroundColor: 'rgba(0, 229, 255, 0.2)',
+                            pointBackgroundColor: colors.cyan
+                        },
+                        {
+                            label: 'MetaMask',
+                            data: [7, 7, 6, 10, 6],
+                            borderColor: colors.pink,
+                            backgroundColor: 'rgba(255, 64, 129, 0.2)',
+                            pointBackgroundColor: colors.pink
+                        },
+                        {
+                            label: 'Phantom',
+                            data: [8, 10, 7, 9, 8],
+                            borderColor: colors.yellow,
+                            backgroundColor: 'rgba(255, 234, 0, 0.2)',
+                            pointBackgroundColor: colors.yellow
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#334155' },
+                            grid: { color: '#334155' },
+                            pointLabels: { color: '#E2E8F0', font: { size: 12 } },
+                            ticks: { display: false, min: 0, max: 10 }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: commonTooltip
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
